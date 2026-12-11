@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore, preview and download 500 Claude AI skills across 21 professional categories.">
+<meta name="theme-color" content="#10131d">
+<title>Claude Skills Hub — Discover. Download. Build.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✳</span><span>CLAUDE <b>SKILLS HUB</b></span></a>
+  <nav><a href="#explore">Explore</a><a href="#categories">Categories</a><a href="#downloads">Downloads</a><a href="#about">About</a></nav>
+  <a class="top-download" href="downloads/claude-master-skills-library-500.zip" download>Download all <span>↗</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="eyebrow"><span class="pulse"></span> OPEN AI SKILLS LIBRARY <span class="eyebrow-line"></span> 500 SKILLS</div>
+  <h1>Discover. Download.<br><span>Build without limits.</span></h1>
+  <p class="hero-copy">A growing collection of specialized Claude skills for engineering, AI, research, business, automation and more. Find the workflow you need and download it in seconds.</p>
+  <div class="hero-search">
+    <span class="search-icon">⌕</span>
+    <input id="heroSearch" type="search" placeholder="Search skills, tools, categories..." autocomplete="off">
+    <kbd>/</kbd>
+    <button id="heroSearchBtn">Search skills</button>
+  </div>
+  <div class="hero-meta"><span>✓ Free to explore</span><span>✓ Individual downloads</span><span>✓ Full library ZIP</span></div>
+  <div class="stats">
+    <div><strong id="statSkills">500</strong><span>Specialized skills</span></div>
+    <div><strong id="statCategories">21</strong><span>Skill categories</span></div>
+    <div><strong>3</strong><span>Skill levels</span></div>
+    <div><strong>MIT</strong><span>Repository license</span></div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading"><div><div class="eyebrow small">FIND YOUR WORKFLOW</div><h2>Explore categories</h2><p>Browse focused skills built for specific kinds of work.</p></div><a class="text-link" href="#explore">View all skills →</a></div>
+  <div id="categoryGrid" class="category-grid"></div>
+</section>
+
+<section class="section explore-section" id="explore">
+  <div class="section-heading"><div><div class="eyebrow small">THE SKILLS DIRECTORY</div><h2>Find your next skill</h2><p>Search, filter, preview and download individual skill files.</p></div></div>
+  <div class="filters">
+    <label class="filter-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by skill name or description..."></label>
+    <select id="categoryFilter"><option value="">All categories</option></select>
+    <select id="sortFilter"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select>
+  </div>
+  <div class="results-bar"><span id="resultCount">Loading skills...</span><button id="clearFilters" class="clear-btn">Clear filters</button></div>
+  <div id="skillGrid" class="skill-grid"></div>
+  <div class="pagination"><button id="prevPage" disabled>← Previous</button><span id="pageInfo">Page 1</span><button id="nextPage">Next →</button></div>
+</section>
+
+<section class="download-band" id="downloads">
+  <div><div class="eyebrow small">TAKE THE WHOLE TOOLKIT</div><h2>One library. Hundreds of possibilities.</h2><p>Download the complete 500-skill collection or choose a focused category bundle.</p></div>
+  <a class="primary-btn" href="downloads/claude-master-skills-library-500.zip" download>↓ Download all 500 skills</a>
+</section>
+
+<section class="section category-downloads">
+  <div class="section-heading"><div><div class="eyebrow small">PICK YOUR TOOLKIT</div><h2>Download by category</h2><p>Get a ZIP containing every skill and its Level 3 resources in a category.</p></div></div>
+  <div id="bundleGrid" class="bundle-grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner"><div><div class="eyebrow small">HOW THE LIBRARY WORKS</div><h2>Built for progressive disclosure.</h2><p>Each skill has concise discovery metadata, task instructions, and optional supporting references and utilities. Load only what your task needs to keep context focused.</p></div>
+    <div class="levels">
+      <div><b>01</b><span><strong>Metadata</strong><small>Searchable skill name and description.</small></span></div>
+      <div><b>02</b><span><strong>SKILL.md</strong><small>Workflow, inputs, outputs, safety and checks.</small></span></div>
+      <div><b>03</b><span><strong>References & scripts</strong><small>Delivery playbook and JSON brief checker.</small></span></div>
+    </div>
+  </div>
+  <p class="disclaimer">Skills are reusable starter playbooks, not independently benchmarked expert systems. Review and test them for your use case. Skills do not bypass Claude token limits or create free tokens.</p>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✳</span><span>CLAUDE <b>SKILLS HUB</b></span></a><span>Open skill collection · Built for builders</span><a href="downloads/claude-master-skills-library-500.zip" download>Download library ↗</a></footer>
+
+<div id="modal" class="modal" aria-hidden="true">
+ <div class="modal-backdrop" data-close="true"></div>
+ <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+  <div class="eyebrow small" id="modalCategory"></div>
+  <h2 id="modalTitle"></h2><p id="modalDescription"></p>
+  <div class="modal-meta"><span>Level 1 · Metadata</span><span>Level 2 · Instructions</span><span>Level 3 · Resources</span></div>
+  <pre id="modalPreview">Loading skill preview...</pre>
+  <div class="modal-actions"><a id="downloadSkill" class="primary-btn" download>↓ Download complete skill ZIP</a><button id="copySkill" class="secondary-btn">Copy skill name</button></div>
+ </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
